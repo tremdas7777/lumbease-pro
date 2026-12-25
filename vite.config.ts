@@ -8,7 +8,11 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
   vite: {
-    server: { allowedHosts: ["8080-i8pffv2ugcrnytsy9d42b-e94d2de2.us5.manus.computer"] },
+    server: {
+      allowedHosts: [
+        "5173-itmuxnz2olvay72up1mes-ff253fe4.us5.manus.computer",
+      ],
+    },
   },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).

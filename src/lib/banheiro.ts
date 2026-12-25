@@ -83,11 +83,11 @@ const PRECOS_LUMBEASE: Record<TamanhoId, Record<DescargaId, Record<CorId, number
   },
 };
 
-/**
- * Preço da loja: 60% abaixo do da Lumbease (pedido do usuário em 24/12/2026: "tickets 60% a menos",
- * sem aparecer como desconto), arredondado para baixo até terminar em ,90. Ex.: 619,90 → 247,90.
- */
+/** Preço inicial da loja: 60% abaixo do preço de referência, sem aparecer como desconto. */
 const sessentaMenos = (p: number) => Math.floor(Math.round(p * 40) / 100) + 0.9;
+
+/** Redução adicional de 30% sobre o preço atual, mantendo o final comercial em ,90. */
+const trintaMenosDoAtual = (p: number) => Math.floor((p * 0.7) / 10) * 10 + 0.9;
 
 const PRECOS = Object.fromEntries(
   Object.entries(PRECOS_LUMBEASE).map(([t, ds]) => [
@@ -95,7 +95,7 @@ const PRECOS = Object.fromEntries(
     Object.fromEntries(
       Object.entries(ds).map(([d, cs]) => [
         d,
-        Object.fromEntries(Object.entries(cs).map(([c, p]) => [c, sessentaMenos(p)])),
+        Object.fromEntries(Object.entries(cs).map(([c, p]) => [c, trintaMenosDoAtual(sessentaMenos(p))])),
       ]),
     ),
   ]),
