@@ -9,8 +9,6 @@ import {
   FOTOS,
   PRECO_UNIDADE,
   PRODUTO_NOME,
-  TAMANHOS,
-  VIDEO_ESCOAMENTO,
   fotoDe,
   getKit,
   idDe,
@@ -159,7 +157,7 @@ const PASSOS = [
   },
 ] as const;
 
-/** Vídeo do escoamento ao lado dos três passos. */
+/** Explicação do escoamento em três passos. */
 export function ComoFunciona() {
   return (
     <section id="como-funciona" className="scroll-mt-24 bg-white">
@@ -168,21 +166,8 @@ export function ComoFunciona() {
           titulo="O xixi vai direto para o ralo."
           texto="A bandeja tem caimento até a saída da mangueira. Nada fica parado, nada empoça, nada vira cheiro pela casa."
         />
-        <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-10">
-          <Fade className="overflow-hidden rounded-[6px] bg-[var(--pm-stone)] lg:col-span-7">
-            <video
-              src={VIDEO_ESCOAMENTO}
-              poster={FOTOS.escoamento}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-label="Água sendo jogada na grade e escoando pela mangueira até o ralo"
-              className="aspect-[4/3] w-full object-cover"
-            />
-          </Fade>
-          <ol className="lg:col-span-5 lg:pl-6">
+        <div className="mt-14 lg:mt-20">
+          <ol className="grid gap-x-10 lg:grid-cols-3">
             {PASSOS.map((p, i) => (
               <Fade as="li" key={p.t} delay={i * 80} className="border-t border-[var(--pm-line)] py-7 first:pt-7 last:pb-0">
                 <span className="pm-num">0{i + 1}</span>

@@ -132,15 +132,9 @@ export const FOTOS = {
   /** Fotos grandes (1600 px) do Grande sem conexão, com o golden retriever. */
   destaquePreto: "/produto/destaque-preto.webp",
   destaqueBranco: "/produto/destaque-branco.webp",
-  /** Quadro do vídeo do escoamento (água caindo na grade). */
-  escoamento: "/video/escoamento.webp",
-  /** Mangueira encaixada no ralo, de perto (quadro do vídeo, sem legenda). */
-  ralo: "/video/ralo.webp",
   /** Grande preto com conexão para torneira. */
   torneiraPreto: fotoDe("g-torneira-preto"),
 } as const;
-
-export const VIDEO_ESCOAMENTO = "/video/escoamento.mp4";
 
 export type FotoGaleria = { src: string; alt: string; pos?: string; contain?: boolean };
 
@@ -160,7 +154,6 @@ export function galeriaDe(id: KitId): FotoGaleria[] {
       const cor = CORES.find((x) => x.id === p.c)!;
       return { src: fotoDe(v), alt: `${PRODUTO_NOME} ${tam.nome}, ${desc.nome.toLowerCase()}, ${cor.nome.toLowerCase()}` };
     }),
-    { src: FOTOS.ralo, alt: "Mangueira do banheiro levando o xixi direto para o ralo" },
   ];
 }
 
