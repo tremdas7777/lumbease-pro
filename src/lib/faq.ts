@@ -1,4 +1,4 @@
-/** Perguntas frequentes da loja (home, produto e /faq). Dados técnicos do fabricante (Weasy). */
+/** Perguntas frequentes da loja (home, produto e /faq). Dados técnicos do fabricante (Lumbease). */
 export const FAQ: readonly { q: string; a: string }[] = [
   {
     q: "Como o banheiro funciona?",

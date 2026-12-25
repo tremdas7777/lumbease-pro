@@ -5,7 +5,7 @@ import { brand } from "@/lib/brand";
 import { Logo } from "@/components/site/Logo";
 
 const nav = [
-  { href: "/produto", label: "Weasy Cão" },
+  { href: "/produto", label: "Lumbease Cão" },
   { href: "/#como-funciona", label: "Como funciona" },
   { href: "/#tamanhos", label: "Tamanhos" },
   { href: "/faq", label: "Dúvidas" },

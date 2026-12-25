@@ -16,7 +16,7 @@ export const Route = createFileRoute("/sobre")({
 });
 
 const VALORES = [
-  ["Produto original", "Revendemos o banheiro original do fabricante, a Weasy, com garantia e atendimento nossos."],
+  ["Produto original", "Vendemos o banheiro inteligente Lumbease, com garantia e atendimento da Lumbease Pro."],
   [
     "Envio rastreado",
     "Pedidos despachados em até 1 dia útil, com código de rastreio para acompanhar a entrega.",
@@ -45,7 +45,7 @@ function Page() {
           <p className="mt-6 max-w-lg text-[16.5px] leading-relaxed text-[var(--fg-2)]">
             A {brand.name} nasceu de um incômodo que todo tutor conhece: tapete higiênico encharcado,
             cheiro pela casa e mais um pacote para comprar todo mês. Por isso vendemos o {PRODUTO_NOME},
-            fabricado pela Weasy, que leva o xixi direto para o ralo.
+            da marca Lumbease, que leva o xixi direto para o ralo.
           </p>
           <p className="mt-4 max-w-lg text-[16.5px] leading-relaxed text-[var(--fg-2)]">
             Você compra com frete grátis, paga no Pix ou no cartão e acompanha a entrega pelo

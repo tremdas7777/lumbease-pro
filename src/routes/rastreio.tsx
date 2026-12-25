@@ -13,7 +13,7 @@ export const Route = createFileRoute("/rastreio")({
       path: "/rastreio",
       title: "Rastrear pedido | Lumbease Pro",
       description:
-        "Acompanhe a entrega do seu Banheiro Inteligente Weasy Cão: consulte o status e o código de rastreio do pedido com o CPF de quem comprou.",
+        "Acompanhe a entrega do seu Banheiro Inteligente Lumbease Cão: consulte o status e o código de rastreio do pedido com o CPF de quem comprou.",
     }),
   component: Page,
 });

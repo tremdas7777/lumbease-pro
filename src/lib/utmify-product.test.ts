@@ -7,7 +7,7 @@ describe("utmifyMainProduct", () => {
     const ps = KITS.map((k) => utmifyMainProduct(k.id, k.name, Math.round(k.price * 100)));
     expect(new Set(ps.map((p) => p.id)).size).toBe(1);
     expect(new Set(ps.map((p) => p.name)).size).toBe(1);
-    expect(ps[0]!.name).toBe("Lumbease Pro - Banheiro Inteligente Weasy Cão");
+    expect(ps[0]!.name).toBe("Lumbease Pro - Banheiro Inteligente Lumbease Cão");
     expect(ps.map((p) => p.planId)).toEqual(KITS.map((k) => k.id));
     expect(ps[1]!.priceInCents).toBe(Math.round(KITS[1]!.price * 100));
   });

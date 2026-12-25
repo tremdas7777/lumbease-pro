@@ -18,7 +18,7 @@ describe("catálogo do banheiro", () => {
     expect(parseBundleId("kit1")).toBeUndefined();
   });
 
-  test("preços 60% abaixo da Weasy, terminando em ,90 e sem preço riscado", () => {
+  test("preços 60% abaixo da Lumbease, terminando em ,90 e sem preço riscado", () => {
     expect(getKit("p-sem-branco").price).toBe(247.9);
     expect(getKit("p-sem-preto").price).toBe(267.9);
     expect(getKit("m-torneira-branco").price).toBe(291.9);

@@ -193,7 +193,7 @@ function Opcao({
   );
 }
 
-/** Caixa de compra: título, preço que muda e as três etapas (Tamanho → Limpeza → Cor), como na Weasy. */
+/** Caixa de compra: título, preço que muda e as três etapas (Tamanho → Limpeza → Cor), como na Lumbease. */
 function MonteOSeu({ id, onId, onComprar }: { id: KitId; onId: (k: KitId) => void; onComprar: () => void }) {
   const k = getKit(id);
   const { t, d, c } = partesDe(id);
@@ -217,7 +217,7 @@ function MonteOSeu({ id, onId, onComprar }: { id: KitId; onId: (k: KitId) => voi
 
   return (
     <div>
-      <p className="pm-label">Fabricado pela Weasy · vendido pela {brand.name}</p>
+      <p className="pm-label">Fabricado pela Lumbease · vendido pela {brand.name}</p>
       <h1 className="pm-h2 mt-3 text-[32px] sm:text-[40px]">{PRODUTO_NOME}</h1>
       <p className="mt-3 text-[16px] leading-[1.6] text-[var(--pm-ink-2)]">
         O xixi vai direto para o ralo e o cocô fica em cima da grade. Chega de tapete higiênico.

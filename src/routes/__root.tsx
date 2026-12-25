@@ -24,7 +24,7 @@ const FONTES =
 
 const TITLE = `${brand.name} | Banheiro inteligente para cachorro`;
 const DESCRIPTION =
-  "Banheiro Inteligente Weasy Cão: o xixi vai direto para o ralo, sem tapete higiênico e sem cheiro. 3 tamanhos, descarga por torneira ou timer. Frete grátis para todo o Brasil.";
+  "Banheiro Inteligente Lumbease Cão: o xixi vai direto para o ralo, sem tapete higiênico e sem cheiro. 3 tamanhos, descarga por torneira ou timer. Frete grátis para todo o Brasil.";
 
 function NotFoundComponent() {
   return (
@@ -93,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "keywords",
         content:
-          "banheiro para cachorro, banheiro inteligente para cachorro, banheiro de cachorro com ralo, substituto de tapete higiênico, weasy cão",
+          "banheiro para cachorro, banheiro inteligente para cachorro, banheiro de cachorro com ralo, substituto de tapete higiênico, lumbease cão",
       },
       { name: "robots", content: "index,follow" },
       { property: "og:site_name", content: brand.name },

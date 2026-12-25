@@ -40,5 +40,5 @@ supabase/.temp
 .env.*
 .env*
 
-# Fotos e vídeos brutos da Weasy (v3.mp4 tem 157 MB, acima do limite do GitHub). As versões usadas no site estão em public/.
-fotos-originais-weasy/
+# Fotos e vídeos brutos da Lumbease (v3.mp4 tem 157 MB, acima do limite do GitHub). As versões usadas no site estão em public/.
+fotos-originais-lumbease/

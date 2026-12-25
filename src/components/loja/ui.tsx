@@ -473,13 +473,12 @@ export function Fechamento({ onComprar, rotulo = "Escolher o meu" }: { onComprar
   );
 }
 
-/** Aviso de revenda: a Weasy é o fabricante, a loja revende. */
+/** Aviso de revenda: a Lumbease é o fabricante, a loja revende. */
 export function AvisoRevenda() {
   return (
     <div className="border-t border-[var(--pm-line)] bg-white">
       <p className="pm-wrap py-6 text-[12.5px] leading-relaxed text-[var(--pm-faint)]">
-        Weasy e Weasy Cão são marcas do fabricante. A Lumbease Pro é uma loja independente que revende o produto
-        original, com garantia e atendimento próprios.
+        O produto Lumbease é vendido pela Lumbease Pro, com garantia e atendimento próprios.
       </p>
     </div>
   );

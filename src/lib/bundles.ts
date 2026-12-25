@@ -1,5 +1,5 @@
 /**
- * Catálogo: só o Banheiro Inteligente Weasy Cão (revenda), uma entrada por combinação de
+ * Catálogo: só o Banheiro Inteligente Lumbease Cão (revenda), uma entrada por combinação de
  * tamanho, descarga e cor. O checkout vende uma por vez (`?plano=<id>`); o preço é
  * sempre recalculado no servidor a partir daqui — o cliente só exibe.
  */
@@ -51,7 +51,7 @@ export const categories: readonly {
 }[] = [
   {
     id: "banheiros",
-    name: "Banheiro Inteligente Weasy Cão",
+    name: "Banheiro Inteligente Lumbease Cão",
     desc: "Banheiro para cachorro com escoamento direto para o ralo.",
     img: "/produto/p-sem-branco.webp",
   },

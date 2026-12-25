@@ -1,13 +1,13 @@
 import type { Bundle } from "@/lib/bundles";
 
 /**
- * Banheiro Inteligente Weasy Cão — o produto da loja (24/12/2026). A loja REVENDE: o fabricante é a
- * Weasy (weasy.com.br); a loja tem nome próprio e não se apresenta como a Weasy.
+ * Banheiro Inteligente Lumbease Cão — o produto da loja (24/12/2026). A loja REVENDE: o fabricante é a
+ * Lumbease; a loja é a Lumbease Pro e usa o seu próprio nome.
  *
  * Cada combinação tamanho × descarga × cor é um produto do catálogo (id "m-torneira-preto"), com o
  * seu preço e a sua foto. O checkout recebe `?plano=<id>` e recalcula tudo a partir daqui.
  *
- * Preços: 60% abaixo dos da Weasy (ver PRECOS), sem preço "de" nem selo de desconto.
+ * Preços: 60% abaixo dos da Lumbease (ver PRECOS), sem preço "de" nem selo de desconto.
  */
 
 export const TAMANHOS = [
@@ -64,8 +64,8 @@ export type TamanhoId = (typeof TAMANHOS)[number]["id"];
 export type DescargaId = (typeof DESCARGAS)[number]["id"];
 export type CorId = (typeof CORES)[number]["id"];
 
-/** Preço de cada combinação na página da Weasy (24/12/2026), só como base do cálculo abaixo. */
-const PRECOS_WEASY: Record<TamanhoId, Record<DescargaId, Record<CorId, number>>> = {
+/** Preço de cada combinação na página da Lumbease (24/12/2026), só como base do cálculo abaixo. */
+const PRECOS_LUMBEASE: Record<TamanhoId, Record<DescargaId, Record<CorId, number>>> = {
   p: {
     sem: { branco: 619.9, preto: 669.9 },
     torneira: { branco: 699.9, preto: 749.9 },
@@ -84,13 +84,13 @@ const PRECOS_WEASY: Record<TamanhoId, Record<DescargaId, Record<CorId, number>>>
 };
 
 /**
- * Preço da loja: 60% abaixo do da Weasy (pedido do usuário em 24/12/2026: "tickets 60% a menos",
+ * Preço da loja: 60% abaixo do da Lumbease (pedido do usuário em 24/12/2026: "tickets 60% a menos",
  * sem aparecer como desconto), arredondado para baixo até terminar em ,90. Ex.: 619,90 → 247,90.
  */
 const sessentaMenos = (p: number) => Math.floor(Math.round(p * 40) / 100) + 0.9;
 
 const PRECOS = Object.fromEntries(
-  Object.entries(PRECOS_WEASY).map(([t, ds]) => [
+  Object.entries(PRECOS_LUMBEASE).map(([t, ds]) => [
     t,
     Object.fromEntries(
       Object.entries(ds).map(([d, cs]) => [
@@ -114,8 +114,8 @@ export const partesDe = (id: KitId) => {
   return { t, d, c };
 };
 
-export const PRODUTO_NOME = "Banheiro Inteligente Weasy Cão";
-export const PRODUTO_CURTO = "Weasy Cão";
+export const PRODUTO_NOME = "Banheiro Inteligente Lumbease Cão";
+export const PRODUTO_CURTO = "Lumbease Cão";
 
 /** Menor preço do catálogo ("a partir de"). */
 export const PRECO_UNIDADE = Math.min(...Object.values(PRECOS).flatMap((d) => Object.values(d).flatMap(Object.values)));
@@ -189,7 +189,7 @@ export function specsDe(id: KitId): (readonly [string, string])[] {
     ["Cor", CORES.find((x) => x.id === c)!.nome],
     ["Material", "Polímero de alta resistência, lavável"],
     ["Escoamento", "Mangueira até o ralo (ou reservatório, se não houver ralo)"],
-    ["Fabricante", "Weasy"],
+    ["Fabricante", "Lumbease"],
   ];
 }
 
@@ -216,7 +216,7 @@ const variante = (t: TamanhoId, d: DescargaId, c: CorId): Bundle => {
     options: [],
     benefits: BENEFICIOS,
     description: [
-      "O Weasy Cão é um banheiro inteligente para cachorro com escoamento direto para o ralo. Ele substitui de vez o tapete higiênico e o jornal: o xixi escorre pela bandeja e sai pela mangueira, e o cocô fica em cima da grade, pronto para recolher e jogar no vaso.",
+      "O Lumbease Cão é um banheiro inteligente para cachorro com escoamento direto para o ralo. Ele substitui de vez o tapete higiênico e o jornal: o xixi escorre pela bandeja e sai pela mangueira, e o cocô fica em cima da grade, pronto para recolher e jogar no vaso.",
       `Tamanho ${tam.nome} (${tam.medidas}), indicado para ${tam.porte.toLowerCase()}. ${desc.texto}`,
     ],
     specs: specsDe(id),

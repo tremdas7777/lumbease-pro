@@ -7,7 +7,7 @@ import { FREE_SHIPPING_LABEL } from "@/lib/bundles";
 type FooterLink = { label: string; href: string };
 
 const produtoLinks: FooterLink[] = [
-  { label: "Banheiro Weasy Cão", href: "/produto" },
+  { label: "Banheiro Lumbease Cão", href: "/produto" },
   { label: "Como funciona", href: "/#como-funciona" },
   { label: "Ficha técnica", href: "/produto#ficha" },
   { label: "Comprar", href: "/produto" },

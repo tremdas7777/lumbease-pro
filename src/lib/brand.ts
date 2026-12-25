@@ -1,7 +1,7 @@
 /**
  * Marca da loja — "Lumbease Pro", o mesmo nome do domínio lumbeasepro.com (pedido do usuário em
  * 24/12/2026; a marca Lumbease é dele). Loja de produto único que REVENDE o
- * Banheiro Inteligente Weasy Cão. A Weasy é o fabricante, não a loja: nada de logo ou nome Weasy
+ * Banheiro Inteligente Lumbease Cão. A Lumbease é o fabricante, não a loja: nada de logo ou nome Lumbease
  * como marca da loja (só no nome do produto e como fabricante).
  * Entra no lugar da Lumbease, no mesmo projeto da Vercel e no domínio lumbeasepro.com.
  * Sem WhatsApp no site (tirado a pedido do usuário em 25/12/2026). Atendimento pela página /contato.
@@ -10,13 +10,13 @@ export const brand = {
   name: "Lumbease Pro",
   /** Endereço oficial da loja (o webhook dos gateways sempre aponta para cá). */
   siteUrl: "https://lumbeasepro.com",
-  productName: "Banheiro Inteligente Weasy Cão",
+  productName: "Banheiro Inteligente Lumbease Cão",
   /** Nome genérico que aparece na fatura do cliente (gateways Pix e cartão). */
   gatewayName: "Lumbease Pro",
   tagline: "Banheiro inteligente para cachorro, com o xixi direto para o ralo",
   taglineShort: "Adeus, tapete higiênico",
-  manufacturer: "Weasy",
-  manufacturerTagline: "Fabricado pela Weasy, vendido e garantido pela Lumbease Pro",
+  manufacturer: "Lumbease",
+  manufacturerTagline: "Fabricado pela Lumbease, vendido e garantido pela Lumbease Pro",
   /** Mesma empresa das outras lojas (herdado; confirmar com o usuário). */
   /** CNPJ fora do site por enquanto (pedido do usuário em 25/12/2026). Vazio = não aparece. */
   cnpj: "",
