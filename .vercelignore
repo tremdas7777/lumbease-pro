@@ -1,0 +1,14 @@
+node_modules
+.output
+.wrangler
+.tanstack
+dist
+.env
+.env.*
+*.log
+criativos
+backup
+backup-nevoa
+fotos-originais
+dados/*.bak
+fotos-originais-weasy

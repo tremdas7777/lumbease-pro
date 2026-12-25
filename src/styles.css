@@ -1,0 +1,844 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+/* Telas baixas: celular em pé pequeno (SE, 667 px ou menos) e celular deitado. */
+@custom-variant short (@media (max-height: 700px) and (orientation: portrait) and (max-width: 1023px));
+@custom-variant land (@media (orientation: landscape) and (max-height: 540px));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Paleta — Lumbease Pro: branco, cinza-azulado claro, tinta azul-marinho e o azul da água. (As variáveis --pr-brasa etc. vêm da Lumbease; o nome ficou, a cor é o azul.) */
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --ink: #10202b;
+  --night: #0c1821;
+  --mint: #f2f5f7;
+  --mint-strong: #e3eaf0;
+  --tile: #f2f5f7;
+
+  --pr-brasa: #1d6fb8;
+  --pr-brasa-2: #175c99;
+  --pr-glow: #3aa0e8;
+  --pr-bone: #f2f5f7;
+  --pr-sand: #e3eaf0;
+  --pr-deep: #0e1c27;
+  --xp-green: var(--pr-brasa);
+  --xp-green-2: var(--pr-glow);
+  --xp-deep: var(--pr-deep);
+  --xp-cream: var(--pr-bone);
+  --xp-amber: #f59e0b;
+  --bt-orange: var(--pr-brasa);
+  --bt-orange-2: var(--pr-glow);
+  --bt-lime: var(--pr-glow);
+  --mist-cyan: var(--pr-glow);
+  --mist-violet: var(--pr-brasa);
+  --mist-grad: linear-gradient(135deg, #2b86d4 0%, #1d6fb8 100%);
+
+  --fg: #10202b;
+  --fg-2: #3b4a55;
+  --fg-3: #586671;
+  --fg-4: #66737d;
+  --acc-txt: #1d6fb8;
+  --line: #e2e8ed;
+  --line-2: #cbd5dd;
+  --soft: #f6f8fa;
+  --band: #f2f5f7;
+  --panel: #f2f5f7;
+  --stage: radial-gradient(circle at 50% 45%, #ffffff, #e8eef3 75%);
+  --card-bg: #ffffff;
+  --hdr-bg: rgba(255, 255, 255, 0.9);
+  --ok: #1f7a4a;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+
+  --primary: #1d6fb8;
+  --primary-dark: #175c99;
+  --primary-deep: #114676;
+  --primary-foreground: #ffffff;
+  --brand-tint: rgba(29, 111, 184, 0.09);
+  --sale: #dc2626;
+  --star: #f59e0b;
+
+  --secondary: #f2f5f7;
+  --secondary-foreground: var(--ink);
+
+  --muted: #f2f5f7;
+  --muted-foreground: #586671;
+
+  --accent: #f2f5f7;
+  --accent-foreground: var(--ink);
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --border: #e2e8ed;
+  --input: #cbd5dd;
+  --ring: var(--primary);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0d0d0d;
+  --foreground: #f5f3ee;
+  --card: #161616;
+  --card-foreground: #f5f3ee;
+  --popover: #161616;
+  --popover-foreground: #f5f3ee;
+  --primary: #2fb552;
+  --primary-dark: #1f9d41;
+  --primary-deep: #0f5f29;
+  --primary-foreground: #ffffff;
+  --brand-tint: #10261a;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #f5f3ee;
+  --muted: #1a1a1a;
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: #1a1a1a;
+  --accent-foreground: #f5f3ee;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #f5f3ee;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--color-background);
+    background-image: none;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-mono { font-family: var(--font-mono); }
+  .font-sans { font-family: var(--font-sans); }
+
+  .container-edge {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .container-edge { padding-inline: 2rem; }
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .rule {
+    display: inline-block;
+    width: 3rem;
+    height: 1px;
+    background-color: var(--color-foreground);
+  }
+
+  .text-balance { text-wrap: balance; }
+
+  /* Anti-cópia: bloqueia seleção de texto e arrastar imagens.
+     Inputs/textarea continuam selecionáveis para o usuário digitar. */
+  body {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  input, textarea, [contenteditable="true"] {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+  img {
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+    pointer-events: none;
+  }
+  a img, button img {
+    pointer-events: auto;
+  }
+
+  /* Legado: logos e ícones pequenos */
+  .store-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 1rem;
+  }
+
+  .store-card {
+    border-radius: 0.875rem;
+  }
+
+  .fade-up {
+    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Botão da marca: degradê azul → violeta com brilho. */
+  .btn-mist {
+    background-image: var(--mist-grad);
+    color: #fff;
+    box-shadow: none;
+  }
+  .btn-mist:hover { filter: brightness(1.08); }
+
+  /* Painel de vidro fosco. */
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .text-mist {
+    background-image: linear-gradient(90deg, var(--mist-cyan), var(--mist-violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Produto do hero: flutua e gira levemente em 3D. */
+  .hero-float {
+    animation: heroFloat 7s ease-in-out infinite;
+    transform-style: preserve-3d;
+  }
+  @keyframes heroFloat {
+    0%, 100% { transform: translateY(0) rotateY(-10deg) rotateX(4deg); }
+    50% { transform: translateY(-18px) rotateY(10deg) rotateX(-2deg); }
+  }
+
+  /* Card de coleção/produto: flutuação curta. */
+  .card-float { animation: cardFloat 6s ease-in-out infinite; }
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* Névoa subindo atrás do produto (3 nuvens na cor do slide). */
+  .hero-mist {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .hero-mist span {
+    position: absolute;
+    bottom: 12%;
+    width: 46%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: radial-gradient(circle, currentColor 0%, transparent 65%);
+    opacity: 0;
+    filter: blur(22px);
+    animation: mistRise 6s ease-out infinite;
+  }
+  .hero-mist span:nth-child(2) { animation-delay: 2s; left: 22%; }
+  .hero-mist span:nth-child(3) { animation-delay: 4s; right: 22%; }
+  @keyframes mistRise {
+    0% { transform: translateY(30%) scale(0.6); opacity: 0; }
+    25% { opacity: 0.55; }
+    100% { transform: translateY(-70%) scale(1.5); opacity: 0; }
+  }
+
+  /* Halo pulsando embaixo do produto. */
+  .hero-halo {
+    position: absolute;
+    bottom: 10%;
+    width: 60%;
+    height: 14%;
+    border-radius: 9999px;
+    background: radial-gradient(ellipse, currentColor 0%, transparent 70%);
+    filter: blur(14px);
+    animation: haloPulse 3.5s ease-in-out infinite;
+  }
+  @keyframes haloPulse {
+    0%, 100% { opacity: 0.45; transform: scaleX(0.9); }
+    50% { opacity: 0.85; transform: scaleX(1.05); }
+  }
+
+  /* Zoom lento de cinema na foto do slide ativo. */
+  .kenburns { animation: kenburns 9s ease-out both; }
+  @keyframes kenburns {
+    from { transform: scale(1.14) translate3d(1.5%, 1%, 0); }
+    to { transform: scale(1.02) translate3d(0, 0, 0); }
+  }
+
+  /* Texto do slide entrando. */
+  .rise { animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+
+  /* Barra de progresso do autoplay. */
+  .progress-fill { animation: progressFill linear both; transform-origin: left; }
+  @keyframes progressFill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* Faixa de benefícios rolando sem fim. */
+  .marquee { animation: marquee 38s linear infinite; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Névoa rasteira atravessando a parte de baixo do banner. */
+  .fog {
+    position: absolute;
+    inset: auto -20% 0 -20%;
+    height: 45%;
+    background:
+      radial-gradient(40% 60% at 20% 100%, rgba(255, 255, 255, 0.10), transparent 70%),
+      radial-gradient(35% 50% at 60% 100%, rgba(255, 255, 255, 0.08), transparent 70%),
+      radial-gradient(30% 55% at 90% 100%, rgba(255, 255, 255, 0.07), transparent 70%);
+    filter: blur(18px);
+    animation: fogDrift 18s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes fogDrift {
+    from { transform: translateX(-6%); }
+    to { transform: translateX(6%); }
+  }
+
+  /* Brilhos (✦) piscando no fundo do banner. */
+  .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-float, .card-float, .hero-mist span, .hero-halo, .kenburns, .rise, .marquee, .fog, .twinkle {
+      animation: none;
+    }
+  }
+}
+
+/* Checkout — claro para leitura do formulário, com o azul da loja. */
+.ck {
+  --ck-green: #1d6fb8;
+  --ck-footer: #0e1c27;
+  --ck-ok: #1f7a4a;
+  --ck-field: #f4f4f6;
+  --ck-blue: #1d6fb8;
+  --ck-pix: #32bcad;
+  --ck-badge: #dcf3e3;
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --ink: #0b0c0f;
+  --night: #0b0c0f;
+  --mint: #f4f4f6;
+  --mint-strong: #e7e7eb;
+  --tile: #f5f5f7;
+  --background: #ffffff;
+  --foreground: #0b0c0f;
+  --card: #ffffff;
+  --card-foreground: #0b0c0f;
+  --popover: #ffffff;
+  --popover-foreground: #0b0c0f;
+  --primary: #1d6fb8;
+  --primary-dark: #175c99;
+  --primary-deep: #114676;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f4f8;
+  --secondary-foreground: #0b0c0f;
+  --muted: #f2f4f8;
+  --muted-foreground: #667085;
+  --accent: #f2f4f8;
+  --accent-foreground: #0b0c0f;
+  --border: #e4e7ec;
+  --input: #d0d5dd;
+  --ring: #1d6fb8;
+  color: var(--foreground);
+  font-family: "Inter", system-ui, sans-serif;
+  color-scheme: light;
+}
+.ck { --ck-bg: #ffffff; background: var(--ck-bg); }
+.ck h1, .ck h2, .ck h3 { font-family: inherit; letter-spacing: normal; }
+.ck .ck-surface { background: var(--ck-bg); }
+
+/* Painel /admin: tema próprio, neutro e com a fonte do sistema (não muda nada na loja). */
+@layer base {
+  .adm {
+    --background: #f4f5f7;
+    --foreground: #101828;
+    --card: #ffffff;
+    --card-foreground: #101828;
+    --popover: #ffffff;
+    --popover-foreground: #101828;
+    --primary: #1e2559;
+    --primary-foreground: #ffffff;
+    --secondary: #f2f4f7;
+    --secondary-foreground: #101828;
+    --muted: #f2f4f7;
+    --muted-foreground: #667085;
+    --accent: #f2f4f7;
+    --accent-foreground: #101828;
+    --border: #e4e7ec;
+    --input: #d0d5dd;
+    --ring: #1e2559;
+    --radius: 0.625rem;
+    /* Marca da loja nos detalhes do painel. */
+    --adm-brand: #1e2559;
+    --adm-brand-soft: #eceefc;
+    --paper: #ffffff;
+    --surface: #ffffff;
+    --ink: #101828;
+    --night: #1e2559;
+    --mint: #f2f4f7;
+    --mint-strong: #e4e7ec;
+    --tile: #f4f5f7;
+    color-scheme: light;
+    --adm-positive: #1f9d41;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+      sans-serif;
+    color: var(--foreground);
+    background: var(--background);
+  }
+  .adm h1,
+  .adm h2,
+  .adm h3 {
+    font-family: inherit;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* ---------- Lumbease Pro: vitrine ---------- */
+@layer utilities {
+  .bt-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 112%;
+    font-variation-settings: "wdth" 112;
+    letter-spacing: -0.035em;
+  }
+  .bt-wide { font-variation-settings: "wdth" 125; font-stretch: 125%; }
+  .bt-grad-text { color: var(--bt-orange); }
+  .bt-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.09);
+    font-variation-settings: "wdth" 125;
+    letter-spacing: -0.04em;
+    will-change: transform, opacity;
+  }
+  /* Chão em perspectiva (grade sumindo no horizonte). */
+  .bt-floor {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+    transform: perspective(600px) rotateX(62deg);
+    transform-origin: bottom;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 85%);
+    mask-image: linear-gradient(to top, #000 0%, transparent 85%);
+  }
+  /* Botões sólidos e retos, sem degradê nem brilho (pedido do usuário: nada com cara de IA). */
+  .bt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    border-radius: 6px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+    color: #fff;
+    background: var(--pr-brasa);
+    transition: background-color 0.15s ease;
+  }
+  .bt-btn:hover { background: var(--pr-brasa-2); }
+  .bt-btn:active { background: #114676; }
+  .bt-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .bt-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    border-radius: 6px;
+    padding: 0.8rem 1.4rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--fg);
+    border: 1px solid var(--line-2);
+    background: transparent;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .bt-btn-ghost:hover { border-color: var(--fg); background: var(--soft); }
+  .bt-card {
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--card-bg);
+  }
+  .bt-stage { background: var(--stage); }
+  .bt-noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Entrada em 3D ao aparecer na tela (useReveal). */
+  .reveal {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 48px, 0) rotateX(14deg);
+    transform-origin: 50% 100%;
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal-left { opacity: 0; transform: perspective(1200px) translate3d(-40px, 0, 0) rotateY(12deg); transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--d, 0ms); }
+  .reveal-left.in { opacity: 1; transform: none; }
+  .reveal-right { opacity: 0; transform: perspective(1200px) translate3d(40px, 0, 0) rotateY(-12deg); transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--d, 0ms); }
+  .reveal-right.in { opacity: 1; transform: none; }
+
+  .bt-marquee { animation: btMarquee 40s linear infinite; }
+  @keyframes btMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; transition: none; }
+    .bt-marquee { animation: none; }
+  }
+}
+
+/* Galeria do produto: trilha arrastável sem barra de rolagem. */
+.bt-trilho {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.bt-trilho::-webkit-scrollbar {
+  display: none;
+}
+
+/* Faixa verde-escura dentro da página clara. */
+.xp-dark {
+  --fg: #ffffff;
+  --fg-2: rgba(255, 255, 255, 0.82);
+  --fg-3: rgba(255, 255, 255, 0.7);
+  --fg-4: rgba(255, 255, 255, 0.62);
+  --line: rgba(255, 255, 255, 0.14);
+  --line-2: rgba(255, 255, 255, 0.24);
+  --soft: rgba(255, 255, 255, 0.06);
+  --acc-txt: #8cc8f5;
+  --ok: #7fd6a4;
+  background: var(--xp-deep);
+  color: var(--fg);
+}
+
+/* Títulos da vitrine: Archivo em largura normal, peso 700 e espaçamento justo (sem "cara de anúncio"). */
+.xp-h1,
+.xp-h2 {
+  font-family: var(--font-display);
+  font-weight: 460;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 30, "WONK" 0;
+  letter-spacing: -0.022em;
+  color: var(--fg);
+}
+.xp-h1 em,
+.xp-h2 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--acc-txt);
+}
+.xp-h1.text-white,
+.xp-h2.text-white { color: #fff; }
+
+/* ------------------------------------------------------------------ Lumbease Pro (vitrine) */
+
+/* Etiqueta pequena acima dos títulos. */
+.pr-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--acc-txt);
+}
+
+/* Brilho do calor infravermelho (decorativo, atrás das fotos). */
+.pr-glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(58, 160, 232, 0.45), rgba(58, 160, 232, 0.15) 55%, transparent 100%);
+  filter: blur(18px);
+  animation: prPulse 5.5s ease-in-out infinite;
+}
+@keyframes prPulse {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+/* Linha de LEDs (enfeite das seções escuras). */
+.pr-leds {
+  background-image: radial-gradient(circle, rgba(58, 160, 232, 0.9) 0 2px, transparent 2.6px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+}
+
+/* Número grande das etapas. */
+.pr-num {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-variation-settings: "SOFT" 100;
+  font-style: italic;
+  line-height: 1;
+}
+
+/* Sanfona: ícone + gira. */
+.pr-acc[open] .pr-acc-ico { transform: rotate(45deg); }
+.pr-acc summary::-webkit-details-marker { display: none; }
+
+/* Botão claro sobre fundo escuro. */
+.pr-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fff;
+  transition: background-color 0.15s ease;
+}
+.pr-btn-light:hover { background: #e8eef3; }
+
+/* Escala do calor (3 níveis). */
+.pr-heat span {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.pr-heat span.on { background: linear-gradient(90deg, #6db8ef, #3aa0e8); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-glow { animation: none; }
+}
+
+/* Entrada suave ao aparecer (Reveal). */
+.pr-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--d, 0ms);
+}
+.pr-reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pr-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+
+/* ================================================================== Lumbease Pro — visual premium (24/12/2026)
+   Quase preto e branco, tons de pedra, uma grotesca justa nos títulos. Sem itálico colorido, sem
+   pílulas, sem selos flutuantes, sem degradê. Botões sólidos pretos com canto de 6 px. */
+:root {
+  --pm-ink: #111111;
+  --pm-ink-2: #3d3d3b;
+  --pm-mute: #6b6a66;
+  --pm-faint: #8f8d88;
+  --pm-line: #e6e4df;
+  --pm-line-2: #d3d0c9;
+  --pm-stone: #f4f3f0;
+  --pm-stone-2: #ebe9e4;
+  --pm-blue: #1d6fb8;
+}
+.pm {
+  color: var(--pm-ink);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.pm-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  color: var(--pm-ink);
+}
+.pm-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: var(--pm-ink);
+}
+.pm-h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.pm-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pm-mute);
+}
+.pm-num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--pm-faint);
+}
+.pm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3.25rem;
+  padding: 0 1.75rem;
+  border-radius: 6px;
+  background: var(--pm-ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: background-color 0.15s ease;
+}
+.pm-btn:hover { background: #2b2b2a; }
+.pm-btn:focus-visible { outline: 2px solid var(--pm-blue); outline-offset: 3px; }
+.pm-btn:disabled { opacity: 0.4; }
+.pm-btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--pm-line-2);
+  color: var(--pm-ink);
+  font-size: 15px;
+  font-weight: 600;
+  transition: border-color 0.15s ease;
+}
+.pm-btn-line:hover { border-color: var(--pm-ink); }
+.pm-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.pm-wrap {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) { .pm-wrap { padding-inline: 2.5rem; } }
+@media (min-width: 1280px) { .pm-wrap { padding-inline: 3.5rem; } }
+/* Opção selecionável (tamanho, limpeza, cor). */
+.pm-opt {
+  border-radius: 8px;
+  border: 1px solid var(--pm-line-2);
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.pm-opt:hover { border-color: var(--pm-ink-2); }
+.pm-opt[data-on="true"] { border-color: var(--pm-ink); box-shadow: inset 0 0 0 1px var(--pm-ink); }
+.pm-acc summary::-webkit-details-marker { display: none; }
+.pm-acc[open] .pm-acc-ico { transform: rotate(45deg); }
+.pm-fade {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--d, 0ms);
+}
+.pm-fade.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .pm-fade { opacity: 1; transform: none; transition: none; } }
+.pm-scroll { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.pm-scroll::-webkit-scrollbar { display: none; }
+@keyframes pmPreco { from { opacity: 0.35; transform: translateY(4px); } to { opacity: 1; transform: none; } }

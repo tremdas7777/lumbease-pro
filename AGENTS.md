@@ -1,0 +1,4 @@
+- Névoa Store sells only humidifiers. The catalog lives in `src/lib/umidificadores-novos.ts` (characters) and `src/lib/garagem.ts` (car models); collections (menu, hero, home carousel) come from `src/lib/colecoes.ts`. New collection = entry in `colecoes.ts` + id in `CategoryId`/`categories`/`COLECOES_VISIVEIS` (`bundles.ts`).
+- Every humidifier sells as 1 unit (`PRECO_1`) or a 2-unit combo (`PRECO_2`) whose second unit can be any model in the store (`GRUPOS_MODELOS`); catalog prices remain the checkout source of truth. All humidifier ids are in `UMIDIFICADOR_IDS`, which enables the essence order bump.
+- The old Banguela catalog stays in `availableBundles` only so the admin can read old orders; `listedBundles` and `/produto` show humidifiers only.
+- Business-rule tests live beside catalog helpers and run with `bun test` to validate prices and selection serialization without adding a test dependency.
